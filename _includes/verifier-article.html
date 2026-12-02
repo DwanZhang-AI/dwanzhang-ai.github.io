@@ -1,0 +1,90 @@
+{%- assign article = site.data.verifier[page.language] -%}
+{%- assign labels = article.labels -%}
+{%- assign zh = false -%}
+{%- if page.language == 'zh' %}{% assign zh = true %}{% endif -%}
+<article id="verifier-essay" lang="{{ labels.lang }}">
+  {% include site-mast.html %}
+
+  <div class="ve-reading">
+    <header class="ve-opening">
+      <time datetime="{{ site.data.verifier.published }}">{% if zh %}{{ site.data.verifier.published | date: '%Y 年 %-m 月 %-d 日' }}{% else %}{{ site.data.verifier.published | date: '%B %-d, %Y' }}{% endif %}</time>
+      <h1 data-position="title">{% for line in article.title_lines %}{% unless forloop.first %} {% endunless %}<span>{{ line | escape }}</span>{% endfor %}</h1>
+      <p class="ve-byline">{{ site.author | escape }}</p>
+    </header>
+
+    <section class="ve-section" id="ve-intro" aria-labelledby="ve-intro-title">
+      <h2 id="ve-intro-title" data-position="introduction">{{ labels.intro }}</h2>
+      {% for paragraph in article.opening %}
+        <p data-position="intro-{{ forloop.index0 }}">{{ paragraph | markdownify | strip | remove_first: '<p>' | remove: '</p>' }}</p>
+        {% if forloop.index == 3 %}<blockquote data-position="principle">{{ article.quote | escape }}</blockquote>{% endif %}
+      {% endfor %}
+
+      <h3 id="ve-guide" data-position="guide">{{ labels.guide }}</h3>
+      <p data-position="scheme">{{ labels.scheme | escape }}</p>
+      <table class="ve-terms ve-table" aria-labelledby="ve-guide">
+        <thead><tr>
+          {% for heading in labels.term_headers %}<th scope="col">{{ heading | escape }}</th>{% endfor %}
+        </tr></thead>
+        <tbody>
+          {% for term in article.terms %}
+            <tr>
+              <th scope="row" data-position="term-title-{{ forloop.index0 }}">{{ term[0] | escape }}</th>
+              <td data-position="term-def-{{ forloop.index0 }}">{{ term[1] | escape }}</td>
+              <td data-position="term-example-{{ forloop.index0 }}"><span class="ve-field-label" aria-hidden="true">{{ labels.example }}</span>{{ term[2] | escape }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      <p id="ve-groups-intro" data-position="groups-intro">{{ labels.group_intro | escape }}</p>
+      <table class="ve-groups-guide ve-table" aria-labelledby="ve-groups-intro">
+        <thead><tr>{% for heading in labels.group_headers %}<th scope="col">{{ heading | escape }}</th>{% endfor %}</tr></thead>
+        <tbody>
+          {% for group in article.groups %}
+            {% assign first = group.rows.first.n | prepend: '0' | slice: -2, 2 %}
+            <tr><th scope="row" data-position="group-name-{{ first }}"><a href="#ve-group-{{ first }}">{% if zh %}{{ '一二三四' | slice: forloop.index0, 1 }}、{% else %}{{ forloop.index }}. {% endif %}{{ group.guide_name | escape }}</a></th>
+              <td data-position="group-description-{{ first }}">{{ group.description | escape }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </section>
+
+    {% include verifier-checklist.html %}
+
+    <section class="ve-section" id="ve-discussion" aria-labelledby="ve-conclusion">
+      <h2 id="ve-conclusion" data-position="conclusion">{{ labels.conclusion }}</h2>
+      <h3 id="ve-discussion-title" data-position="discussion">{{ article.discussionTitle | escape }}</h3>
+      {% for paragraph in article.discussionBefore %}
+        <p data-position="argument-before-{{ forloop.index }}">{{ paragraph | markdownify | strip | remove_first: '<p>' | remove: '</p>' }}</p>
+      {% endfor %}
+      <table class="ve-comparison ve-table" aria-labelledby="ve-discussion-title">
+        <thead><tr>
+          <th scope="col">{{ labels.dimension | escape }}</th>
+          {% for label in article.comparisonLabels %}<th scope="col">{{ label | escape }}</th>{% endfor %}
+        </tr></thead>
+        <tbody>
+          {% for pair in article.comparison %}
+            {% assign row = forloop.index %}
+            <tr>
+              <th scope="row" data-position="compare-{{ row }}-label">{{ pair[0] | escape }}</th>
+              {% for label in article.comparisonLabels %}
+                {% assign column = forloop.index %}
+                <td data-position="compare-{{ row }}-{{ column }}"><span class="ve-field-label" aria-hidden="true">{{ label | escape }}</span>{{ pair[column] | markdownify | strip | remove_first: '<p>' | remove: '</p>' }}</td>
+              {% endfor %}
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% for paragraph in article.discussionAfter %}
+        <p data-position="argument-after-{{ forloop.index }}">{{ paragraph | markdownify | strip | remove_first: '<p>' | remove: '</p>' }}</p>
+      {% endfor %}
+    </section>
+
+    <footer id="ve-notes">
+      <h2 data-position="notes">{{ labels.notes }}</h2>
+      <ul>{% for note in article.notes %}<li data-position="note-{{ forloop.index }}">{{ note | escape }}</li>{% endfor %}</ul>
+      <h2 data-position="references">{{ labels.reference }}</h2>
+      <ol>{% for paper in site.data.verifier.references %}<li><a data-position="paper-{{ forloop.index }}" href="{{ paper.url | escape }}">{{ paper.title | escape }}</a></li>{% endfor %}</ol>
+      <p data-position="feed"><a href="{{ '/feed.xml' | relative_url }}" type="application/atom+xml">RSS</a></p>
+    </footer>
+  </div>
+</article>

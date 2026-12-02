@@ -1,0 +1,30 @@
+<section class="ve-section" id="ve-checklist" aria-labelledby="ve-list-title">
+  <h2 id="ve-list-title" data-position="list-title">{{ labels.list | escape }}</h2>
+  {% for group in article.groups %}
+    {% assign first = group.rows.first.n | prepend: '0' | slice: -2, 2 %}
+    <section class="ve-group" id="ve-group-{{ first }}" aria-labelledby="ve-group-title-{{ first }}">
+      <h3 id="ve-group-title-{{ first }}" data-position="group-{{ first }}">{% if zh %}{{ '一二三四' | slice: forloop.index0, 1 }}、{% else %}{{ forloop.index }}. {% endif %}{{ group.name | escape }}</h3>
+      <table class="ve-case-table ve-table" aria-labelledby="ve-group-title-{{ first }}">
+        <thead><tr>
+          <th scope="col">#</th>
+          <th scope="col">{{ labels.behavior | escape }}</th>
+          <th scope="col">{{ labels.part | escape }}</th>
+          <th scope="col">{{ labels.learn | escape }}</th>
+          <th scope="col">{{ labels.example | escape }}</th>
+        </tr></thead>
+        <tbody>
+          {% for row in group.rows %}
+            {% assign number = row.n | prepend: '0' | slice: -2, 2 %}
+            <tr class="ve-item" id="v{{ number }}" data-position="v{{ number }}">
+              <th scope="row"><a class="ve-permalink" href="#v{{ number }}">#{{ number }}</a></th>
+              <td class="ve-behavior" data-position="v{{ number }}-title">{{ row.behavior | markdownify | strip | remove_first: '<p>' | remove: '</p>' }}</td>
+              <td data-position="v{{ number }}-part"><span class="ve-field-label" aria-hidden="true">{{ labels.part }}</span>{{ row.part | escape }}</td>
+              <td data-position="v{{ number }}-learn"><span class="ve-field-label" aria-hidden="true">{{ labels.learn }}</span>{{ row.learning | markdownify | strip | remove_first: '<p>' | remove: '</p>' }}</td>
+              <td data-position="v{{ number }}-example"><span class="ve-field-label" aria-hidden="true">{{ labels.example }}</span>{{ row.example | markdownify | strip | remove_first: '<p>' | remove: '</p>' }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </section>
+  {% endfor %}
+</section>

@@ -1,0 +1,145 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+#verifier-essay {
+  --ink: #161616;
+  --secondary: #505050;
+  --rule: #d7d7d7;
+  --measure: 40rem;
+  --gutter: clamp(1.25rem, 5.4vw, 2.25rem);
+  --left: max(var(--gutter), env(safe-area-inset-left));
+  --right: max(var(--gutter), env(safe-area-inset-right));
+  --mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  color-scheme: light;
+  color: var(--ink);
+  background: #fff;
+  font: 400 1.0625rem/1.65 -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", Arial, sans-serif;
+  overflow-wrap: break-word;
+  overflow-anchor: none;
+}
+#verifier-essay:lang(zh-CN) { line-height: 1.75; line-break: strict; }
+:where(#verifier-essay) :where(h1, h2, h3, h4, p, dl, dd, blockquote) { margin: 0; }
+#verifier-essay a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+#verifier-essay a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+#verifier-essay [id] { scroll-margin-top: 4.25rem; }
+
+.ve-mast {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  min-height: 3.125rem;
+  padding-inline: max(var(--left), calc((100% - var(--measure)) / 2)) max(var(--right), calc((100% - var(--measure)) / 2));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  background: #fff;
+  border-bottom: 1px solid var(--rule);
+}
+.ve-brand, .ve-language, .ve-back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.ve-brand { font: 600 .875rem/1.25 var(--mono); text-decoration: none; }
+.ve-language { justify-content: center; min-width: 44px; font-size: .875rem; text-decoration: none; }
+.ve-reading {
+  max-width: calc(68rem + var(--left) + var(--right));
+  margin-inline: auto;
+  padding: 0 var(--right) max(3rem, env(safe-area-inset-bottom)) var(--left);
+}
+.ve-reading > * { max-width: var(--measure); margin-inline: auto; }
+.ve-opening {
+  padding: clamp(1.6rem, 5vw, 3.4rem) 0 clamp(1.3rem, 3.4vw, 2rem);
+  border-bottom: 1px solid var(--ink);
+}
+.ve-opening time { display: block; font-size: .8125rem; font-variant-numeric: tabular-nums; color: var(--secondary); }
+.ve-opening h1 {
+  margin: .6rem 0 .95rem;
+  font-size: clamp(2.1rem, 6.6vw, 3.7rem);
+  line-height: 1.08;
+  letter-spacing: -.043em;
+  font-weight: 700;
+}
+.ve-opening h1 span { display: block; }
+.ve-byline { color: var(--secondary); font-size: .9375rem; line-height: 1.5; }
+:lang(zh-CN) > .ve-reading h1 { line-height: 1.18; letter-spacing: -.018em; }
+.ve-section { margin-top: clamp(1.65rem, 5vw, 3rem); }
+.ve-reading h2 { font-size: clamp(1.4rem, 3vw, 1.95rem); line-height: 1.28; letter-spacing: -.025em; }
+.ve-reading h3 { margin: 1.7rem 0 .6rem; font-size: 1.25rem; line-height: 1.4; }
+.ve-section > p { margin-top: .95rem; }
+.ve-section blockquote {
+  margin-top: 1rem;
+  border-inline-start: 2px solid var(--ink);
+  padding-inline-start: 1rem;
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+.ve-table {
+  width: 100%;
+  margin-top: .8rem;
+  border-collapse: collapse;
+  font-size: .9375rem;
+  line-height: 1.55;
+}
+.ve-table :is(th, td) {
+  border-top: 1px solid var(--rule);
+  padding: .65rem .6rem;
+  text-align: start;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+.ve-table th { font-weight: 600; }
+.ve-table thead th { color: var(--secondary); }
+.ve-table tr > :first-child { padding-inline-start: 0; }
+.ve-table tr > :last-child { padding-inline-end: 0; }
+.ve-groups-guide th:first-child { width: 37%; }
+.ve-groups-guide a { display: inline-block; }
+.ve-field-label { display: none; }
+.ve-case-table { table-layout: fixed; }
+.ve-case-table thead th:first-child { width: 3.2rem; }
+.ve-case-table thead th:nth-child(2) { width: 22%; }
+.ve-case-table thead th:nth-child(3) { width: 15%; }
+.ve-case-table thead th:nth-child(4) { width: 21%; }
+.ve-permalink { font: 500 .8125rem/1.5 var(--mono); white-space: nowrap; }
+.ve-back { display: flex; width: fit-content; font-size: .875rem; }
+.ve-group + .ve-group { margin-top: 2rem; }
+.ve-comparison th:first-child { width: 22%; }
+#ve-notes { border-top: 1px solid var(--rule); margin-top: 2.5rem; color: var(--secondary); font-size: .875rem; }
+#ve-notes h2 { margin: 1rem 0 .35rem; font-size: 1rem; }
+#ve-notes :is(ul, ol) { padding-inline-start: 1.2rem; margin-block: .3rem 0; }
+#ve-notes li + li { margin-top: .35rem; }
+
+@media (min-width: 58rem) {
+  #ve-checklist { max-width: none; }
+  #ve-checklist > h2, .ve-group h3 { max-width: var(--measure); margin-inline: auto; }
+}
+@media (max-width: 57.999rem) {
+  .ve-case-table, .ve-case-table tbody { display: block; }
+  .ve-case-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .ve-case-table tr.ve-item {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: .45rem .65rem;
+    border-top: 1px solid var(--rule);
+    padding-block: 1rem;
+  }
+  .ve-case-table .ve-item > * { border: 0; padding: 0; }
+  .ve-item td { grid-column: 1 / -1; font-size: 1rem; line-height: 1.6; }
+  .ve-item td.ve-behavior { grid-column: 2; align-self: center; font-size: 1.0625rem; font-weight: 600; }
+  .ve-permalink { display: inline-flex; min-width: 44px; min-height: 44px; align-items: center; }
+  .ve-case-table .ve-field-label { display: inline; margin-inline-end: .45rem; font-size: .875rem; font-weight: 600; color: var(--secondary); }
+}
+@media (max-width: 35rem) {
+  .ve-opening h1 { font-size: clamp(1.95rem, 8.65vw, 2.45rem); }
+  .ve-opening h1:lang(zh-CN) { font-size: clamp(1.7rem, 8.65vw, 2.45rem); text-wrap: balance; }
+  .ve-terms, .ve-comparison, :is(.ve-terms, .ve-comparison) tbody { display: block; }
+  :is(.ve-terms, .ve-comparison) thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  :is(.ve-terms, .ve-comparison) tbody tr {
+    display: grid;
+    gap: .35rem;
+    border-top: 1px solid var(--rule);
+    padding-block: .65rem;
+  }
+  :is(.ve-terms, .ve-comparison) tbody :is(th, td) { padding: 0; border: 0; width: auto; }
+  :is(.ve-terms, .ve-comparison) .ve-field-label { display: inline; margin-inline-end: .45rem; font-weight: 600; color: var(--secondary); }
+}
